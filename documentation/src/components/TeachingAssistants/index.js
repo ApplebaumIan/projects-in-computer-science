@@ -7,7 +7,7 @@ export default function TeachingAssistants() {
         // { name: "Jaime Nguyen", email: "jaime.nguyen@temple.edu" },
         // { name: "Kyle Dragon Lee", email: "kyle.d.lee@temple.edu" },
         // { name: "Thanh Nguyen", email: "thanh.png@temple.edu" }
-        {name: "Bowen Xu", email: ""},
+        {name: "Yihai Li", email: "yihai.li@temple.edu"},
     ];
 
     return <>
