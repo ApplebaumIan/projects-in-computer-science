@@ -1,4 +1,5 @@
 import React from 'react';
+import OfficeHours from "../OfficeHours/OfficeHours";
 import Figure from "../Figure";
 import DontPanic from "../../../static/img/dont-panic.svg";
 import Admonition from "@theme/Admonition";
@@ -9,6 +10,7 @@ import {
     secondaryCourseNumber,
     teachBothCourses,
 } from "../../config/courseIdentity";
+import TeachingAssistants from "../TeachingAssistants";
 
 function CourseSections() {
     function fallSemester() {
@@ -151,12 +153,16 @@ function CourseSections() {
                                     <li>📚 Course: {instructor.course}</li>
                                     <li>🏢 Office: {instructor.office}</li>
                                 </ul>
+                                {instructor.includeOfficeHours &&          <div style={{marginTop: "2rem"}}>
+                                    <OfficeHours/>
+                                </div>}
                             </div>
                         ))}
                     </div>
                 </div>
 
                 <div className="col col--4">
+                    <TeachingAssistants/>
                     <CourseSections/>
                 </div>
 
@@ -169,4 +175,3 @@ function CourseSections() {
             </div>
         );
     }
-

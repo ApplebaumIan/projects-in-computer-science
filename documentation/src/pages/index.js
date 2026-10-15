@@ -169,7 +169,7 @@ export default function Home() {
                 <div style={{zIndex: 100000, marginLeft: "5%", marginRight: "5%"}}>
                     {/*<DemoLineUp/>*/}
                     <Instructor/>
-                    <TeachingAssistants/>
+                    {/*<TeachingAssistants/>*/}
                     {/*<DiscordCommunity/>*/}
                 </div>
                 <nav className="pagination-nav docusaurus-mt-lg" aria-label="Docs pages"
