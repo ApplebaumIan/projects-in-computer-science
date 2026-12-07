@@ -97,7 +97,7 @@ export function HomepageHeader({children}) {
   );
 }
 
-function DemoLineUp() {
+export function DemoLineUp() {
   // Sort sections by id for stable ordering like '001', '002', ...
   const sections = Object.entries(demoSections).sort(([a],[b]) => a.localeCompare(b, undefined, {numeric: true}));
 
@@ -167,7 +167,7 @@ export default function Home() {
             <HomepageHeader/>
             <main>
                 <div style={{zIndex: 100000, marginLeft: "5%", marginRight: "5%"}}>
-                    <DemoLineUp/>
+                    {/*<DemoLineUp/>*/}
                     <Instructor/>
                     {/*<TeachingAssistants/>*/}
                     {/*<DiscordCommunity/>*/}
