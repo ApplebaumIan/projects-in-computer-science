@@ -24,7 +24,13 @@ const SHOWCASE_PROJECTS_FILE = path.join(
   'data',
   'showcaseProjects.js',
 );
-const DEMO_FILE = path.join(__dirname, '..', 'src', 'data', 'demoLineup.ts');
+const DEMO_PROJECTS_FILE = path.join(
+  __dirname,
+  '..',
+  'src',
+  'data',
+  'demoLineupProjects.js',
+);
 const OUTPUT_FILE = path.join(__dirname, '..', 'src', 'data', 'showcaseLanguages.json');
 
 const args = process.argv.slice(2);
@@ -122,36 +128,6 @@ function parseProjectsFromSource(fileContent) {
   return projects;
 }
 
-// reuse existing parseProjects for showcase; add new demo parser
-function parseDemoLineup(fileContent) {
-  const startIdx = fileContent.indexOf('export const demoLineupProjects');
-  if (startIdx === -1) return [];
-  const arrayStart = fileContent.indexOf('[', startIdx);
-  if (arrayStart === -1) return [];
-  const arrayEnd = fileContent.indexOf('];', arrayStart);
-  if (arrayEnd === -1) return [];
-  const arrayContent = fileContent.slice(arrayStart + 1, arrayEnd);
-  const lines = arrayContent.split(/\r?\n/);
-  const projects = [];
-  let buffer = [];
-  let depth = 0;
-  for (const line of lines) {
-    if (line.includes('{')) depth++;
-    if (depth > 0) buffer.push(line);
-    if (line.includes('}')) depth--;
-    if (depth === 0 && buffer.length) {
-      const block = buffer.join('\n');
-      buffer = [];
-      const sourceMatch = block.match(/source:\s*'([^']+)'/);
-      const slugMatch = block.match(/slug:\s*'([^']+)'/);
-      if (slugMatch) {
-        projects.push({ slug: slugMatch[1], source: sourceMatch ? sourceMatch[1] : null });
-      }
-    }
-  }
-  return projects;
-}
-
 async function fetchLanguagesForRepo(owner, repo, token) {
   const url = `https://api.github.com/repos/${owner}/${repo}/languages`;
   const headers = token ? { Authorization: `token ${token}` } : {};
@@ -192,8 +168,12 @@ async function main() {
         source: project.source || null,
       }))
     : parseProjects(fileContent);
-  const demoContent = fs.existsSync(DEMO_FILE) ? fs.readFileSync(DEMO_FILE,'utf8') : '';
-  const demoProjects = parseDemoLineup(demoContent);
+  const demoProjects = fs.existsSync(DEMO_PROJECTS_FILE)
+    ? require(DEMO_PROJECTS_FILE).map((project) => ({
+        slug: project.slug,
+        source: project.source || null,
+      }))
+    : [];
   const allProjects = [...projects, ...demoProjects];
   if (!allProjects.length) {
     console.warn('[languages] No projects parsed, aborting.');

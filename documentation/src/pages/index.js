@@ -167,7 +167,7 @@ export default function Home() {
             <HomepageHeader/>
             <main>
                 <div style={{zIndex: 100000, marginLeft: "5%", marginRight: "5%"}}>
-                    {/*<DemoLineUp/>*/}
+                    <DemoLineUp/>
                     <Instructor/>
                     {/*<TeachingAssistants/>*/}
                     {/*<DiscordCommunity/>*/}

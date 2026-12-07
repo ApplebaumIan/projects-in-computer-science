@@ -1,4 +1,5 @@
 const {enrichedProjects: projects} = require('../../src/data/showcaseEnrichment');
+const demoLineupProjects = require('../../src/data/demoLineupProjects');
 const {
   getProjectDetailPath,
   getProjectSlug,
@@ -11,7 +12,7 @@ module.exports = function showcaseProjectPagesPlugin() {
     async contentLoaded({actions}) {
       const {addRoute, createData} = actions;
 
-      for (const project of projects) {
+      for (const project of [...projects, ...demoLineupProjects]) {
         const canonicalSlug = getProjectSlug(project);
         const canonicalDataPath = await createData(
           `showcase-project-${canonicalSlug}.json`,

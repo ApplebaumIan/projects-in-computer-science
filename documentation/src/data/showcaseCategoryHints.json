@@ -215,5 +215,44 @@
     "library",
     "nextjs",
     "postgresql"
+  ],
+  "aster-001": [
+    "ai",
+    "education",
+    "gamification",
+    "llms",
+    "research",
+    "api",
+    "react",
+    "postgresql"
+  ],
+  "piggyback-learning-001": [],
+  "cnc-auto-layout-001": [
+    "safety",
+    "api",
+    "react",
+    "sqlite"
+  ],
+  "attention-checks-002": [
+    "ai",
+    "education"
+  ],
+  "vulnhunter-002": [
+    "ai",
+    "code-quality",
+    "llms",
+    "api"
+  ],
+  "personalized-vsd-002": [
+    "aac",
+    "ai",
+    "computer-vision",
+    "devops",
+    "health",
+    "api",
+    "nextjs",
+    "react",
+    "postgresql",
+    "pytorch"
   ]
 }

@@ -24,7 +24,13 @@ const SHOWCASE_PROJECTS_FILE = path.join(
   'data',
   'showcaseProjects.js',
 );
-const DEMO_LINEUP_FILE = path.join(__dirname, '..', 'src', 'data', 'demoLineup.ts');
+const DEMO_LINEUP_PROJECTS_FILE = path.join(
+  __dirname,
+  '..',
+  'src',
+  'data',
+  'demoLineupProjects.js',
+);
 const OUTPUT_FILE = path.join(__dirname, '..', 'src', 'data', 'showcaseCategoryHints.json');
 
 const args = process.argv.slice(2);
@@ -276,7 +282,6 @@ function applyPerSlugExclusions(slug, tags) {
 
 async function main() {
   const showcaseContent = readFileIfExists(SHOWCASE_FILE);
-  const demoLineupContent = readFileIfExists(DEMO_LINEUP_FILE);
   if (!showcaseContent) {
     console.log('[categories] showcase.ts not found; aborting');
     return;
@@ -292,7 +297,13 @@ async function main() {
         title: project.title || '(untitled)',
       }))
     : parseProjects(showcaseContent, 'projects');
-  const demoProjects = parseProjects(demoLineupContent, 'demoLineupProjects');
+  const demoProjects = fs.existsSync(DEMO_LINEUP_PROJECTS_FILE)
+    ? require(DEMO_LINEUP_PROJECTS_FILE).map((project) => ({
+        slug: project.slug,
+        documentation: project.documentation || null,
+        title: project.title || '(untitled)',
+      }))
+    : [];
   // Merge & de-duplicate by slug
   const merged = [];
   const seen = new Set();
