@@ -148,6 +148,13 @@ const config = {
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
       image: "https://capstone.ianapplebaum.com/img/Dont_Panic.png",
+      announcementBar: {
+        id: 'capstone-live-stream',
+        content: '🎥 Capstone project presentations are streaming live! <a href="/live">Watch here</a>.',
+        backgroundColor: '#ffd54f',
+        textColor: '#242424',
+        isCloseable: true,
+      },
       navbar: {
         /*TODO: Change to your project's title*/
         title: title,
